@@ -14,11 +14,11 @@ The interface uses the CSS custom properties in `shared/css/tokens.css`; compone
 | `--color-primary` | `#285C33` | Dark green text and emphasis |
 | `--color-primary-hover` | `#1D4828` | Dark green hover |
 | `--color-on-primary` | `#FFFFFF` | Text on dark green |
-| `--color-accent` | `#F2BB56` | Warm gold primary buttons |
-| `--color-accent-hover` | `#EAA94C` | Primary button hover |
-| `--color-on-accent` | `#3B260D` | Primary button text |
-| `--color-secondary` | `#F9E48B` | Sunny secondary controls |
-| `--color-on-secondary` | `#263D27` | Secondary button text |
+| `--color-accent` | `#F2BB56` | Warm gold accent |
+| `--color-accent-hover` | `#EAA94C` | Warm gold hover accent |
+| `--color-on-accent` | `#3B260D` | Text on gold |
+| `--color-secondary` | `#F9E48B` | Sunny accent |
+| `--color-on-secondary` | `#263D27` | Text on sunny surfaces |
 | `--color-border` | `#638752` | Borders |
 | `--color-focus` | `#175C70` | Focus ring |
 | `--color-success` | `#25533A` | Positive feedback text |
@@ -37,7 +37,7 @@ The interface uses the CSS custom properties in `shared/css/tokens.css`; compone
 
 Primary and secondary button text must remain legible against their backgrounds. Do not rely on color alone to communicate a state.
 
-Footer navigation (Início, Níveis, Temas) uses translucent colored pills: green for back/level actions and gold for Início, with a light border, a dashed inner ring, a small corner sparkle and a soft grounded shadow. Keep the tint and the playful details subtle; the label remains the primary cue.
+Footer navigation (Início, Níveis, Temas) uses simple grounded pills: dark green for back/level actions and pale blue for Início. Visible labels remain the primary cue.
 
 ## Typography
 
@@ -47,15 +47,17 @@ Use Nunito, a rounded and readable font, for the interface and games, with Trebu
 
 Spacing uses a 4px base scale: 4, 8, 12, 16, 24, 32, and 48px. Cards use a 24px radius; controls use a 16px radius; pill labels use a fully rounded radius. Shadows are subtle and grounded, with no flashing or high-contrast decoration. Component sizing, layout widths, border widths, and selected-state shadows are also tokens so game styles do not introduce independent visual values.
 
-## Photo backdrop and glass panels
+## Puzzle-world backdrop and panels
 
-The home page and every game/theme page share one full-screen photograph: Pexels photo 8709295 by Polina. Both use `assets/images/ui/home-bg-top.jpg` at full clarity — no blur filter and no scaling offset — with the same 20% cream veil, so inner pages match the home backdrop exactly. The taller `assets/images/ui/home-bg.jpg` crop is kept for future use but is not referenced. The cream Lulu Games logo pill is a shared component in `shared/css/brand.css` (`.brand-logo`); the home, the selection pages and the landscape game panels reuse it. The backdrop is decorative and never carries information.
+The home and shared game/selection pages use the jigsaw's cream backdrop with soft rose, blue and green circles and subtle vertical lines. It is decorative and never carries information. The former local photo assets remain available but are not used as the shared backdrop. The cream Lulu Games logo pill is a shared component in `shared/css/brand.css` (`.brand-logo`); the home, the selection pages and the landscape game panels reuse it.
 
-Cards use a warm surface, a light border and a soft grounded shadow. Selection tiles and game cards may lift gently on hover; selected, correct and matched states keep their stronger focus/success colors. All movement is decorative and disabled when motion is reduced. Game screens have no top header. Selection pages keep one compact header row inside the cream panel: the shared logo on the left and the short heading beside it, with no eyebrow or instruction paragraph. In landscape game screens with an empty top-left corner the logo becomes a compact pill inside the panel; it always links home and never covers content. Game pages keep all navigation in the footer (Voltar/Temas + Início) to give the game the full viewport. Footer navigation uses translucent token-based colors, a dashed inner ring and a small sparkle, with visible Portuguese labels so color is never the only cue.
+Cards use a warm surface, a soft green border and a grounded shadow. Selection tiles and game cards may lift gently on hover; selected, correct and matched states keep their stronger focus/success colors. All movement is decorative and disabled when motion is reduced. Game screens have no top header. Selection pages keep one compact header row inside the cream panel: the shared logo on the left and the short heading beside it, with no eyebrow or instruction paragraph. In landscape game screens with an empty top-left corner the logo becomes a compact pill inside the panel; it always links home and never covers content. Game pages keep all navigation in the footer (Voltar/Temas + Início) to give the game the full viewport.
 
 The selection pages use the same pastel token per tile (`--color-theme-*`) with matching `-border` and `-strong` shades. Keep the tint on hover and focus; only the border and focus ring change to the tile's own saturated shade, never to a shared dark blue. Color supplements the icon and label rather than identifying a choice on its own.
 
-The home menu and the in-game theme/level pickers share one selection pattern from `shared/css/components.css`: large square, fully clickable tiles in a wrapping grid. Each tile combines a recognizable icon, a distinct soft token color and a one-to-three-word Portuguese label, without descriptions. Keep full accessible names (label, description and count) when the visible label is abbreviated. The grid wraps and scrolls vertically when necessary, including at high zoom or in short windows.
+The home menu and the in-game theme/level pickers share one selection pattern from `shared/css/components.css`: large square, fully clickable tiles in a wrapping grid. Each tile combines a recognizable icon on a translucent cream circle, a distinct soft token color and a one-to-three-word Portuguese label, without descriptions. Keep full accessible names (label, description and count) when the visible label is abbreviated. The grid wraps and scrolls vertically when necessary, including at high zoom or in short windows.
+
+The visible home game covers use a coordinated set of local pastel SVG illustrations, each suggesting the corresponding activity. They are decorative; the text label names the link.
 
 On playing screens, show the game name in the compact green round-status pill instead of a separate large title panel. Retain a semantic page heading for assistive technology; theme and level selection screens keep their own headings.
 
@@ -88,7 +90,7 @@ The main content of every screen must use the available viewport, on any orienta
 
 ## Targets and components
 
-Every interactive target is at least 48×48px. Primary buttons use the gold accent with dark text; secondary buttons use the yellow palette on the home page and a translucent cream surface with a green border on game pages. Disabled controls remain visibly disabled and cannot be activated. Cards use a warm surface, a soft border, generous padding, and a clear heading. Shared interface icons are local SVGs under `assets/images/ui/`; game-specific pictures remain separate.
+Every interactive target is at least 48×48px. Primary buttons use dark green with white text; secondary buttons use pale blue with dark green text and a green hover. Disabled controls remain visibly disabled and cannot be activated. Cards use a warm surface, a soft border, generous padding, and a clear heading. Shared interface icons are local SVGs under `assets/images/ui/`; game-specific pictures remain separate. Individual games may retain local presentation overrides.
 
 ## Motion
 

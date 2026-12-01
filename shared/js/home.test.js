@@ -1,18 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
-import { gameCatalog } from "./catalog.js?v=11";
+import { gameCatalog } from "./catalog.js?v=14";
 
 const expectedRoutes = {
   "dress-princess": "./games/dress-princess/index.html",
   "memory-pairs": "./games/memory-pairs/themes.html",
+  jigsaw: "./games/jigsaw/themes.html",
   "image-interpretation": "./games/image-interpretation/themes.html",
   emotions: "./games/emotions/levels.html",
   "what-do-i-say": "./games/what-do-i-say/index.html",
   "put-in-order": "./games/put-in-order/levels.html",
 };
 
-test("the six implemented games have short labels and existing routes and icons", async () => {
+test("the seven implemented games have short labels and existing routes and icons", async () => {
   assert.deepEqual(Object.fromEntries(gameCatalog.map(({ id, href }) => [id, href])), expectedRoutes);
   assert.equal(gameCatalog.find(({ id }) => id === "dress-princess").hidden, true);
   for (const game of gameCatalog) {
@@ -56,9 +57,9 @@ test("home renders configured links, hidden entries and unavailable games", asyn
   gameCatalog.push({ ...future, hidden: true }, future);
   try {
     await import("./home.js");
-    assert.equal(catalog.children.length, 6);
-    const visibleGames = gameCatalog.slice(0, 6).filter((game) => !game.hidden);
-    assert.equal(visibleGames.length, 5);
+    const visibleGames = gameCatalog.slice(0, -2).filter((game) => !game.hidden);
+    assert.equal(catalog.children.length, visibleGames.length + 1);
+    assert.equal(visibleGames.length, 6);
     for (const [index, game] of visibleGames.entries()) {
       const tile = catalog.children[index];
       assert.equal(tile.tag, "a");
@@ -68,7 +69,7 @@ test("home renders configured links, hidden entries and unavailable games", asyn
       assert.equal(tile.children[0].children[0].src, game.icon);
       assert.equal(tile.children.length, 2);
     }
-    const disabled = catalog.children[5];
+    const disabled = catalog.children[visibleGames.length];
     assert.equal(disabled.tag, "button");
     assert.equal(disabled.disabled, true);
     assert.equal(disabled.attributes["aria-label"], undefined);

@@ -1,6 +1,6 @@
 import { getSettings } from "../../shared/js/settings.js?v=2";
+import { createCelebration } from "../../shared/js/celebration.js?v=2";
 import {
-  celebrateCompletion,
   playMismatchSound,
   speakCardName,
 } from "../../shared/js/audio.js?v=7";
@@ -16,6 +16,8 @@ import { setupOrientationSuggestion } from "../../shared/js/orientation.js?v=1";
 
 const requestedLevel = new URLSearchParams(window.location.search).get("level");
 const loadError = document.querySelector("#load-error");
+const celebration = createCelebration(document.querySelector("#complete-panel"));
+window.addEventListener("pagehide", celebration.stop);
 setupOrientationSuggestion();
 
 async function loadContent() {
@@ -62,13 +64,17 @@ function start(content) {
       state = nextRound(state);
       ui.render(state);
       if (state.phase === "playing") ui.focusFirstWord();
-      if (state.phase === "complete" && !wasComplete) void celebrateCompletion(getSettings());
+      if (state.phase === "complete" && !wasComplete) {
+        window.speechSynthesis?.cancel();
+        celebration.play(getSettings());
+      }
     },
     onReplaySentence() {
       if (state.phase !== "correct") return;
       speakCardName(state.questions[state.roundIndex].sentence, getSettings());
     },
     onRestart() {
+      celebration.stop();
       state = createSession(level);
       ui.render(state);
       ui.focusFirstWord();

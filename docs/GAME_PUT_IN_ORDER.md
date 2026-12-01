@@ -19,7 +19,9 @@ cronômetro ou penalidade.
    oferece **Ouvir frase completa** e **Próxima**, sem explicação adicional. A
    voz e os sons usam os controles globais de áudio e podem ficar desligados.
 6. Depois da quinta pergunta, o jogo celebra a rodada e oferece **Jogar de
-   novo** e **Voltar ao menu**. Sair antes do fim pede confirmação.
+   novo** e **Voltar ao menu**. A celebração usa confetes e voz ou som opcionais,
+   respeita os controles de áudio e o movimento reduzido, e interrompe a leitura
+   anterior para evitar sobreposição. Sair antes do fim pede confirmação.
 
 ## Níveis e conteúdo
 

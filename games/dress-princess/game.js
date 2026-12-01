@@ -4,8 +4,10 @@ import { readStorage, writeStorage } from "../../shared/js/storage.js";
 import { CATEGORIES, ITEMS, REWARD_ITEM_ID, SCENARIOS } from "./data.js";
 import { createGameUI } from "./ui.js?v=3";
 import { setupOrientationSuggestion } from "../../shared/js/orientation.js?v=1";
+import { createCelebration } from "../../shared/js/celebration.js?v=2";
 
 const REWARD_STORAGE_KEY = ITEMS.find((item) => item.id === REWARD_ITEM_ID).unlockKey;
+const celebration = createCelebration(document.querySelector("#complete-panel"));
 const initialSettings = getSettings();
 let state = {
   phase: "intro",
@@ -48,6 +50,7 @@ function render() {
 
 function startOrResumeSession() {
   if (!state.active) {
+    celebration.stop();
     state = {
       phase: "playing",
       active: true,
@@ -129,6 +132,7 @@ function completeSession() {
   state.rewardUnlocked = state.rewardAlreadyUnlocked
     || writeStorage(REWARD_STORAGE_KEY, "true");
   render();
+  celebration.play(getSettings());
 }
 
 function moveToNextScenario() {
@@ -161,6 +165,7 @@ function handlePrimaryAction() {
 }
 
 function returnToIntro() {
+  celebration.stop();
   if (state.phase === "playing") {
     state.phase = "intro";
     render();
@@ -184,5 +189,6 @@ function handleSettingsChange(changes) {
   }
 }
 
+window.addEventListener("pagehide", () => celebration.stop());
 render();
 setupOrientationSuggestion();

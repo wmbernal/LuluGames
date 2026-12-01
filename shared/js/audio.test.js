@@ -125,3 +125,28 @@ test("speech errors invoke the optional error callback once", () => {
     globalThis.window = originalWindow;
   }
 });
+
+test("speech customization is opt-in and preserves the shared defaults", () => {
+  const originalWindow = globalThis.window;
+  const spoken = [];
+  globalThis.window = {
+    SpeechSynthesisUtterance: class {
+      constructor(text) { this.text = text; }
+    },
+    speechSynthesis: { speak(utterance) { spoken.push(utterance); } },
+  };
+  const settings = { soundEnabled: true, soundVolume: 0.1 };
+  const voice = { name: "pt-BR voice" };
+  try {
+    speakCardName("Olá", settings);
+    speakCardName("Muito bem!", settings, undefined, undefined, { voice, pitch: 1.2, rate: 1.03 });
+    assert.equal(spoken[0].pitch, undefined);
+    assert.equal(spoken[0].rate, undefined);
+    assert.equal(spoken[0].voice, undefined);
+    assert.equal(spoken[1].voice, voice);
+    assert.equal(spoken[1].pitch, 1.2);
+    assert.equal(spoken[1].rate, 1.03);
+  } finally {
+    globalThis.window = originalWindow;
+  }
+});

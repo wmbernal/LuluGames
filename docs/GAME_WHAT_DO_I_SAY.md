@@ -11,7 +11,7 @@ Practice functional communication: asking for help, refusing politely, asking fo
 5. **Ouvir a pergunta** reads the current situation aloud on request before an answer is chosen. It reads only the displayed question and can be replayed.
 6. A correct answer shows the selected option, gentle positive feedback, and **Próxima**. Do not add a written or spoken explanation after the answer.
 7. When the correct option is a spoken phrase, **Treine a frase** appears as a separate, optional action and plays that phrase only when requested. There is no recording and no scoring for this step.
-8. After question five, the shared completion sound and spoken congratulations play, with **Jogar de novo** and **Voltar ao menu**.
+8. After question five, the shared celebration appears with optional spoken praise or a fallback sound, plus **Jogar de novo** and **Voltar ao menu**.
 9. Leaving an unfinished round asks for confirmation.
 
 ## Content
@@ -68,6 +68,6 @@ Only run those commands when the user asks for or authorizes new photos. The gam
 
 ## Feedback, audio, and accessibility
 
-Wrong answers use the same retry pattern as **O que está acontecendo?** and **Jogo das Emoções**: a gentle message, a retry mark, no lost progress, and a text clue after three mistakes. The existing `playMismatchSound`, `speakCardName`, and `celebrateCompletion` helpers honor the saved global sound preference. The written question remains available when speech is disabled or unavailable, with a message if the requested audio cannot play. Question audio stops when the child chooses an answer or changes questions. Practice phrases remain a separate optional action.
+Wrong answers use the same retry pattern as **O que está acontecendo?** and **Jogo das Emoções**: a gentle message, a retry mark, no lost progress, and a text clue after three mistakes. `playMismatchSound`, `speakCardName`, and the shared celebration honor the saved global sound preference. The written question remains available when speech is disabled or unavailable, with a message if the requested audio cannot play. Question and practice speech stop before completion; the celebration stops on restart or leaving. Practice phrases remain a separate optional action.
 
 The layout reuses the neighboring game's panel, photo, option, completion, and leave-dialog styles. It uses the shared design tokens, large keyboard-operable buttons, meaningful photo alternatives, polite status regions, visible focus, and no color-only or sound-only feedback. The page keeps a calm pace: no timer, flashing, or surprise movement. In landscape the compact Lulu Games logo sits in the panel's top-left corner; in the compressed short-landscape layout (up to 480px tall), where the centered status pill and the picture fill that band, the logo is hidden so it never overlaps them, and the footer keeps the Início link.

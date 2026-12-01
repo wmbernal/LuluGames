@@ -20,6 +20,7 @@ The project is a static site: HTML entry points, CSS, and browser-native JavaScr
 - `games/memory-pairs/data.js`: five rounds of six pairs for each game theme, including related-picture and rhyming-word pairs.
 - `games/memory-pairs/game.css`: matching-board styling built from shared design tokens.
 - `games/memory-pairs/game.test.js`: native Node tests for the pure game logic.
+- `games/jigsaw/`: jigsaw game; `themes.html` and `themes.js` select a theme and difficulty, `data.js` defines five local scenes per theme, `game.js` holds placement rules, and `session.js` handles the board and short sessions.
 - `games/image-interpretation/`: image-to-text game; `themes.html` and `themes.js` render the theme chooser, `data.js` defines themes and their scenes, `game.js` provides pure rules, `session.js` resolves the selected theme and orchestrates settings and audio, and `ui.js` renders choices and completion.
 - `games/emotions/`: emotion-recognition game; `levels.html` and `levels.js` render level choices, `content.json` stores level questions and answer options, `game.js` provides pure rules and content validation, `session.js` orchestrates the selected level and shared audio, and `ui.js` renders questions and completion.
 - `games/put-in-order/`: sentence-order game; `levels.html` and `levels.js` render level choices, `content.json` stores sentence levels and ordered word tokens, `game.js` provides pure sentence rules and content validation, `session.js` orchestrates rounds and shared audio, and `ui.js` renders the image, numbered slots, shuffled word bank, and completion.
@@ -29,15 +30,17 @@ The project is a static site: HTML entry points, CSS, and browser-native JavaScr
 - `shared/css/components.css`: reusable buttons (including the translucent footer navigation pills), cards, form controls and the shared selection pattern (`.selection-panel`, `.selection-header`, `.selection-grid`, `.selection-tile`) also used by the home menu.
 - `shared/css/brand.css`: shared Lulu Games logo pill (`.brand-logo`) with a compact landscape variant (`.brand-logo--compact`) used by the home page, selection pages and game panels.
 - `shared/css/home.css`: full-screen home backdrop and floating menu card.
-- `shared/css/scene.css`: clear shared photo backdrop, cream panels, per-tile hover treatment and the compact landscape logo placement.
+- `shared/css/scene.css`: shared game backdrop, cream panels, per-tile hover treatment and the compact landscape logo placement.
+- `shared/css/celebration.css`: decorative confetti for completed games, disabled by reduced-motion and saved animation preferences.
 - `shared/js/settings.js`: validated shared settings API and defaults; games consume saved audio and round preferences. The home page has no general settings panel, so saved global preferences remain active but are not currently configurable there; Vestir a Princesa exposes its own settings form.
 - `shared/js/storage.js`: guarded `localStorage` read/write wrapper.
 - `shared/js/audio.js`: optional short audio feedback, initialized only after user interaction.
+- `shared/js/celebration.js`: reusable completion confetti and optional cheerful speech, with cancellation when leaving or restarting.
 - `shared/js/orientation.js`: optional portrait-entry suggestion and one-navigation signal for game selection links.
 - `shared/js/selection.js`: fills a theme or level link with the shared Home tile pattern (tone, icon, short label and full accessible name).
 - `shared/js/catalog.js`: data for games shown on the home page.
 - `assets/images/`: temporary SVG clothing layers with a shared `viewBox` of `0 0 240 320`; replace the art by swapping files and updating item paths in `data.js`.
-- `assets/images/ui/home-bg-top.jpg`: shared Pexels photo used at full clarity by the home and inner-page backdrops; `home-bg.jpg` is a taller crop kept for future use.
+- `assets/images/ui/home-bg-top.jpg` and `home-bg.jpg`: retained local Pexels photo crops.
 - `assets/fonts/`: local Nunito and Fredoka variable fonts with their licenses.
 - `assets/audio/`: optional local scenario instructions. The listen control stays hidden when a scenario has no audio file.
 - `assets/images/memory/`: retained SVG memory artwork; Jogo dos Pares currently uses labeled Unicode picture symbols.

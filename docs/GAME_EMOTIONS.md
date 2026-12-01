@@ -8,7 +8,7 @@ Practice noticing facial cues, gestures, and body posture, and connecting famili
 2. Each level randomly selects five different questions from `content.json`.
 3. The player chooses an answer. Mistakes can be retried without losing progress; a gentle clue appears after three incorrect attempts.
 4. A correct answer shows a short explanation and offers **Ouvir de novo** and **Próxima**. The explanation is spoken automatically unless the level sets `speakExplanation: false`.
-5. After question five, the shared completion sound and spoken congratulations play, with **Jogar de novo** and **Voltar ao menu**.
+5. After question five, the shared celebration shows decorative confetti and offers spoken congratulations (or a sound fallback), with **Jogar de novo** and **Voltar ao menu**. Saved sound and animation preferences and reduced-motion settings are respected; restarting or leaving stops the celebration.
 6. Leaving an unfinished round asks for confirmation.
 
 ## Levels and content
@@ -49,7 +49,7 @@ Only `gesture-bracos-cruzados` is marked `ambiguous: true`; its explanation stat
 
 ## Feedback, audio, and accessibility
 
-Wrong answers use the same retry pattern as **O que está acontecendo?**: a gentle message, a retry mark and restrained outline, no lost progress, and a text clue after three mistakes. The existing `playMismatchSound`, `speakCardName`, and `celebrateCompletion` helpers honor the saved global sound preference. Explanations remain visible if speech is disabled or unavailable. The home settings panel was intentionally removed, so global sound and volume preferences remain active but are not currently configurable there.
+Wrong answers use the same retry pattern as **O que está acontecendo?**: a gentle message, a retry mark and restrained outline, no lost progress, and a text clue after three mistakes. The existing `playMismatchSound`, `speakCardName`, and shared celebration honor the saved global sound preference. Explanations remain visible if speech is disabled or unavailable. The home settings panel was intentionally removed, so global sound and volume preferences remain active but are not currently configurable there.
 
 The layout uses the shared design tokens, large keyboard-operable buttons, meaningful photo alternatives, polite status regions, visible focus, and the same unfinished-session confirmation dialog as the neighboring game. Do not rely on color or sound alone. Keep screens calm: no timer, flashing, or surprise movement.
 

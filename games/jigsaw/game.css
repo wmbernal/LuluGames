@@ -1,0 +1,538 @@
+/* A soft, rounded puzzle world, scoped to this game only. */
+body.app-page.jigsaw-page::before {
+  background:
+    radial-gradient(circle at 10% 12%, rgb(244 214 228 / 38%) 0 58px, transparent 59px),
+    radial-gradient(circle at 89% 19%, rgb(210 233 243 / 50%) 0 78px, transparent 79px),
+    radial-gradient(circle at 84% 87%, rgb(217 236 205 / 55%) 0 94px, transparent 95px),
+    repeating-linear-gradient(90deg, transparent 0 51px, rgb(99 135 82 / 5%) 51px 53px),
+    var(--color-surface);
+}
+
+body.app-page.jigsaw-page::after {
+  background: none;
+}
+
+.jigsaw-page .game-page {
+  width: min(calc(100% - var(--space-8)), 960px);
+  margin: 0 auto;
+}
+
+.jigsaw-page .game-footer {
+  margin-top: var(--space-4);
+}
+
+.jigsaw-page .selection-panel,
+body.app-page.jigsaw-page .puzzle-panel {
+  background: rgb(255 253 243 / 97%);
+  border: 3px solid var(--color-theme-green-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 16px 48px rgb(38 61 39 / 18%), 0 5px 0 rgb(68 111 42 / 12%);
+}
+
+body.app-page.jigsaw-page .puzzle-panel::before {
+  border-color: rgb(99 135 82 / 18%);
+  pointer-events: none;
+}
+
+.jigsaw-page .selection-header {
+  border-bottom: 2px dashed var(--color-theme-green-border);
+}
+
+.jigsaw-page .selection-header h1 {
+  color: var(--color-primary);
+}
+
+.jigsaw-page .selection-header .selection-header__logo {
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+}
+
+.jigsaw-page .selection-tile {
+  --jigsaw-tile-bg: var(--color-theme-rose);
+  --jigsaw-tile-border: var(--color-theme-rose-border);
+  --jigsaw-tile-strong: var(--color-theme-rose-strong);
+  min-width: var(--target-size);
+  background: var(--jigsaw-tile-bg);
+  border-color: var(--jigsaw-tile-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 0 var(--jigsaw-tile-border);
+  cursor: pointer;
+}
+
+.jigsaw-page .selection-tile:nth-child(3n + 2) {
+  --jigsaw-tile-bg: var(--color-theme-blue);
+  --jigsaw-tile-border: var(--color-theme-blue-border);
+  --jigsaw-tile-strong: var(--color-theme-blue-strong);
+}
+
+.jigsaw-page .selection-tile:nth-child(3n + 3) {
+  --jigsaw-tile-bg: var(--color-theme-green);
+  --jigsaw-tile-border: var(--color-theme-green-border);
+  --jigsaw-tile-strong: var(--color-theme-green-strong);
+}
+
+.jigsaw-page .selection-tile:hover,
+.jigsaw-page .selection-tile:focus-visible {
+  border-color: var(--jigsaw-tile-strong);
+}
+
+.jigsaw-page .selection-tile:focus-visible {
+  outline-color: var(--jigsaw-tile-strong);
+}
+
+.jigsaw-page .selection-tile__icon {
+  width: min(72%, 130px);
+  padding: var(--space-2);
+  background: rgb(255 253 243 / 64%);
+  border: 2px solid rgb(255 253 243 / 90%);
+  border-radius: 50%;
+}
+
+.jigsaw-page .selection-tile__icon img {
+  object-fit: contain;
+}
+
+.jigsaw-page .selection-tile__title {
+  color: var(--color-text);
+}
+
+body.app-page.jigsaw-page .puzzle-panel {
+  padding: clamp(12px, 2vw, 24px);
+  text-align: center;
+}
+
+.jigsaw-page .puzzle-panel h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+  padding: 0;
+}
+
+.jigsaw-page .puzzle-panel h2 {
+  margin-bottom: var(--space-2);
+  color: var(--color-primary);
+  font-size: var(--font-size-body);
+}
+
+body.app-page.jigsaw-page .puzzle-panel .round-count {
+  max-width: 100%;
+  margin-bottom: var(--space-2);
+  padding: var(--space-1) var(--space-4);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-small);
+  text-wrap: balance;
+}
+
+.jigsaw-page .instructions {
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+  font-size: var(--font-size-ui);
+  font-weight: 700;
+}
+
+.jigsaw-page .puzzle-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.jigsaw-page .puzzle-workspace,
+.jigsaw-page .puzzle-side,
+.jigsaw-page .puzzle-pieces {
+  min-width: 0;
+}
+
+.jigsaw-page .puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: repeat(2, 1fr);
+  gap: var(--space-1);
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.jigsaw-page .puzzle-board,
+.jigsaw-page .piece-tray {
+  padding: var(--space-2);
+  border: 2px solid var(--color-theme-blue-border);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 70%), 0 4px 0 rgb(68 111 42 / 10%);
+}
+
+.jigsaw-page .puzzle-board {
+  background: var(--color-theme-blue);
+}
+
+.jigsaw-page .piece-tray {
+  background: var(--color-theme-rose);
+  border-color: var(--color-theme-rose-border);
+}
+
+.jigsaw-page .puzzle-piece,
+.jigsaw-page .puzzle-slot {
+  position: relative;
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+  padding: 0;
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  background-repeat: no-repeat;
+  border: 2px solid var(--color-border);
+  border-radius: var(--space-2);
+  cursor: pointer;
+  font-weight: 800;
+  touch-action: manipulation;
+}
+
+.jigsaw-page .puzzle-piece {
+  cursor: grab;
+}
+
+.jigsaw-page .puzzle-piece:focus-visible,
+.jigsaw-page .puzzle-slot:focus-visible,
+.jigsaw-page .preview-button:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.jigsaw-page .puzzle-piece.piece--selected {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+  outline: 3px dashed var(--color-surface);
+  outline-offset: -5px;
+}
+
+.jigsaw-page .puzzle-piece.piece--selected::after {
+  content: "✓";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  font-size: var(--font-size-small);
+  line-height: 1;
+}
+
+.jigsaw-page .puzzle-piece.piece--selected:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.jigsaw-page .puzzle-piece.piece--placed {
+  background-image: none !important;
+  background-color: var(--color-success-soft);
+  border-color: var(--color-success-border);
+  cursor: default;
+}
+
+.jigsaw-page .puzzle-piece.piece--placed::after {
+  content: "✓";
+  color: var(--color-success);
+  font-size: var(--font-size-h3);
+}
+
+.jigsaw-page .puzzle-slot {
+  background-color: rgb(255 253 243 / 82%);
+  border: 2px dashed var(--color-theme-blue-strong);
+}
+
+.jigsaw-page .puzzle-slot.slot--filled {
+  border: 2px solid var(--color-success);
+  cursor: default;
+}
+
+.jigsaw-page .puzzle-example img,
+.jigsaw-page .completed-image {
+  display: block;
+  width: min(100%, 140px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0 auto var(--space-3);
+  border: 2px solid var(--color-theme-green-border);
+  border-radius: var(--radius-control);
+}
+
+.jigsaw-page .preview-button {
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+  max-width: 100%;
+  padding: var(--space-2);
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 2px solid var(--color-theme-green-border);
+  border-radius: var(--radius-control);
+  box-shadow: 0 3px 0 rgb(68 111 42 / 12%);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
+.jigsaw-page .preview-button:hover {
+  border-color: var(--color-primary);
+}
+
+.jigsaw-page .preview-button img {
+  margin-bottom: var(--space-1);
+}
+
+.jigsaw-page .puzzle-feedback {
+  min-height: 1.5em;
+  margin: var(--space-3) 0 0;
+  color: var(--color-primary);
+  font-weight: 800;
+}
+
+.jigsaw-page .puzzle-feedback--error {
+  color: var(--color-error);
+  background: var(--color-error-soft);
+  border: 2px solid var(--color-error-border);
+  border-radius: var(--radius-control);
+}
+
+.jigsaw-page #complete-panel {
+  position: relative;
+  max-width: var(--layout-game-copy-width);
+  margin: 0 auto;
+}
+
+.jigsaw-page #complete-panel h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-h3);
+}
+
+.jigsaw-page .completion-icon {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--space-3);
+  place-items: center;
+  background: var(--color-theme-rose);
+  border: 2px solid var(--color-theme-rose-border);
+  border-radius: 50%;
+  font-size: var(--font-size-h1);
+  line-height: 1;
+}
+
+.jigsaw-page .completed-image {
+  width: min(100%, 240px);
+  padding: var(--space-1);
+  background: var(--color-surface);
+  border-color: var(--color-theme-green-border);
+  box-shadow: 0 4px 0 rgb(68 111 42 / 12%);
+}
+
+.jigsaw-page .completion-actions,
+.jigsaw-page .dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Controls share the new palette without changing their order or targets. */
+body.app-page.jigsaw-page .button--primary:not(:disabled),
+body.app-page.jigsaw-page .game-nav-button--back:not(:disabled) {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 0 var(--color-primary-hover);
+}
+
+body.app-page.jigsaw-page .button--primary:hover:not(:disabled),
+body.app-page.jigsaw-page .game-nav-button--back:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 4px 0 var(--color-primary);
+}
+
+body.app-page.jigsaw-page .button--secondary:not(:disabled),
+body.app-page.jigsaw-page .game-nav-button--home:not(:disabled) {
+  color: var(--color-primary);
+  background: var(--color-theme-blue);
+  border-color: var(--color-theme-blue-strong);
+  box-shadow: 0 4px 0 var(--color-theme-blue-border);
+}
+
+body.app-page.jigsaw-page .button--secondary:hover:not(:disabled),
+body.app-page.jigsaw-page .game-nav-button--home:hover:not(:disabled) {
+  background: var(--color-theme-green);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 0 var(--color-theme-green-border);
+}
+
+body.app-page.jigsaw-page .game-nav-button::before,
+body.app-page.jigsaw-page .game-nav-button::after {
+  content: none;
+}
+
+.jigsaw-page .game-nav-button {
+  min-height: var(--target-size);
+}
+
+.jigsaw-page .leave-dialog,
+.jigsaw-page .reference-dialog,
+.jigsaw-page .orientation-dialog {
+  width: min(calc(100% - var(--space-8)), var(--layout-dialog-width));
+  max-height: calc(100% - var(--space-8));
+  padding: clamp(16px, 4vw, 32px);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 3px solid var(--color-theme-green-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 16px 48px rgb(38 61 39 / 24%);
+  overflow-y: auto;
+}
+
+.jigsaw-page .leave-dialog::backdrop,
+.jigsaw-page .reference-dialog::backdrop,
+.jigsaw-page .orientation-dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+.jigsaw-page .leave-dialog h2,
+.jigsaw-page .reference-dialog h2,
+.jigsaw-page .orientation-dialog h2 {
+  color: var(--color-primary);
+}
+
+.jigsaw-page .reference-dialog {
+  text-align: center;
+}
+
+.jigsaw-page .reference-dialog img {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0 auto var(--space-4);
+  border: 2px solid var(--color-theme-blue-border);
+  border-radius: var(--radius-control);
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .jigsaw-page .game-page {
+    width: calc(100% - var(--space-4));
+  }
+
+  .jigsaw-page .puzzle-layout {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .jigsaw-page .puzzle-side {
+    display: grid;
+    grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+    gap: var(--space-2);
+    align-items: start;
+  }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .jigsaw-page .puzzle-side {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Preserve 48px pieces even at extreme zoom or very narrow widths. */
+@media (max-width: 260px) {
+  .jigsaw-page .puzzle-workspace,
+  .jigsaw-page .puzzle-pieces {
+    overflow-x: auto;
+  }
+
+  .jigsaw-page .puzzle-grid {
+    min-width: calc(var(--columns) * var(--target-size) + var(--space-8));
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  body.app-page.jigsaw-page .game-page {
+    padding-block: var(--space-2);
+  }
+
+  .jigsaw-page .puzzle-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 80px;
+    max-width: 560px;
+    gap: var(--space-2);
+  }
+
+  .jigsaw-page .instructions {
+    margin-bottom: var(--space-1);
+  }
+
+  .jigsaw-page .puzzle-side {
+    display: contents;
+  }
+
+  .jigsaw-page .puzzle-pieces {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .jigsaw-page .puzzle-example {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .jigsaw-page .puzzle-example img {
+    width: 60px;
+  }
+
+  .jigsaw-page .puzzle-panel h2 {
+    font-size: var(--font-size-ui);
+  }
+
+  .jigsaw-page .game-footer {
+    margin-top: var(--space-2);
+  }
+
+  .jigsaw-page .puzzle-feedback {
+    margin-top: var(--space-1);
+  }
+
+  .jigsaw-page .puzzle-feedback:empty {
+    min-height: 0;
+    margin: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 580px) and (max-height: 500px) {
+  .jigsaw-page .puzzle-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jigsaw-page .puzzle-example {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 500px) {
+  .jigsaw-page .puzzle-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 100px;
+    max-width: 580px;
+  }
+
+  .jigsaw-page .puzzle-example img {
+    width: 80px;
+  }
+}

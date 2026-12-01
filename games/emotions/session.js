@@ -1,5 +1,6 @@
 import { getSettings } from "../../shared/js/settings.js?v=2";
-import { celebrateCompletion, playMismatchSound, speakCardName } from "../../shared/js/audio.js?v=6";
+import { playMismatchSound, speakCardName } from "../../shared/js/audio.js?v=10";
+import { createCelebration } from "../../shared/js/celebration.js?v=2";
 import { chooseAnswer, createSession, nextRound, validateContent } from "./game.js?v=4";
 import { createGameUI } from "./ui.js?v=4";
 import { focusGameOnEntry } from "../../shared/js/initial-focus.js?v=2";
@@ -7,6 +8,8 @@ import { setupOrientationSuggestion } from "../../shared/js/orientation.js?v=1";
 
 const requestedLevel = new URLSearchParams(window.location.search).get("level");
 const loadError = document.querySelector("#load-error");
+const celebration = createCelebration(document.querySelector("#complete-panel"));
+window.addEventListener("pagehide", celebration.stop);
 setupOrientationSuggestion();
 
 async function loadContent() {
@@ -49,13 +52,14 @@ function start(content) {
       state = nextRound(state);
       ui.render(state);
       if (state.phase === "playing") ui.focusFirstAnswer();
-      if (state.phase === "complete" && !wasComplete) void celebrateCompletion(getSettings());
+      if (state.phase === "complete" && !wasComplete) celebration.play(getSettings());
     },
     onReplayExplanation() {
       if (state.phase !== "correct") return;
       speakCardName(state.questions[state.roundIndex].explanation, getSettings());
     },
     onRestart() {
+      celebration.stop();
       state = createSession(level);
       ui.resetRenderedQuestion();
       ui.render(state);

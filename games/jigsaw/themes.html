@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#B7E88B">
+    <title>Quebra-cabeça — escolha um tema</title>
+    <link rel="stylesheet" href="../../shared/css/tokens.css?v=7">
+    <link rel="stylesheet" href="../../shared/css/base.css?v=5">
+    <link rel="stylesheet" href="../../shared/css/components.css?v=20261201">
+    <link rel="stylesheet" href="../../shared/css/brand.css?v=3">
+    <link rel="stylesheet" href="../../shared/css/scene.css?v=20261201">
+    <link rel="stylesheet" href="./game.css?v=2">
+    <script type="module" src="./themes.js?v=2"></script>
+  </head>
+  <body class="app-page jigsaw-page">
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <main class="game-page" id="main-content">
+      <section class="selection-panel" aria-labelledby="selection-title">
+        <header class="selection-header">
+          <a class="brand-logo selection-header__logo" href="../../index.html" aria-label="Lulu Games, início">
+            <img class="brand-logo__icon" src="../../assets/images/ui/brand.svg" alt="">
+            <span class="brand-logo__text">Lulu<em>Games</em></span>
+          </a>
+          <h1 id="selection-title">Escolha um tema</h1>
+        </header>
+        <div class="selection-grid" id="choices"></div>
+      </section>
+      <footer class="game-footer">
+        <nav class="game-footer__navigation" aria-label="Navegação do jogo">
+          <button class="button game-nav-button game-nav-button--back" id="back-button" type="button" hidden><span>Temas</span></button>
+          <a class="button game-nav-button game-nav-button--home" href="../../index.html"><span>Início</span></a>
+        </nav>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <circle cx="80" cy="80" r="73" fill="#F6E8D6"/>
+  <circle cx="80" cy="80" r="66" fill="#FFF9EF"/>
+  <g stroke="#365544" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="55" width="39" height="54" rx="9" fill="#F2BB56"/>
+    <rect x="60" y="55" width="40" height="54" rx="9" fill="#A5D19B"/>
+    <rect x="109" y="55" width="39" height="54" rx="9" fill="#9BC7CE"/>
+  </g>
+  <g fill="#365544" font-family="Trebuchet MS, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="31.5" y="89" font-size="25">A</text>
+    <text x="80" y="88" font-size="17">flor</text>
+    <text x="128.5" y="87" font-size="10">cresce</text>
+  </g>
+  <g fill="#FFFDF3" stroke="#365544" stroke-width="2.5">
+    <circle cx="31.5" cy="44" r="10"/>
+    <circle cx="80" cy="44" r="10"/>
+    <circle cx="128.5" cy="44" r="10"/>
+  </g>
+  <g fill="#365544" font-family="Trebuchet MS, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+    <text x="31.5" y="48">1</text>
+    <text x="80" y="48">2</text>
+    <text x="128.5" y="48">3</text>
+  </g>
+  <path d="M25 121h110" fill="none" stroke="#D8C8A8" stroke-width="3" stroke-linecap="round"/>
+</svg>

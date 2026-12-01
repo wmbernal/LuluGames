@@ -1,4 +1,4 @@
-/* Home page: illustrated backdrop and a grid of game choices. */
+/* Home page: soft puzzle-world backdrop and a grid of game choices. */
 body.home {
   display: flex;
   flex-direction: column;
@@ -12,7 +12,12 @@ body.home::before {
   position: fixed;
   z-index: -2;
   inset: 0;
-  background: url("../../assets/images/ui/home-bg-top.jpg") center / cover no-repeat;
+  background:
+    radial-gradient(circle at 10% 12%, rgb(244 214 228 / 38%) 0 58px, transparent 59px),
+    radial-gradient(circle at 89% 19%, rgb(210 233 243 / 50%) 0 78px, transparent 79px),
+    radial-gradient(circle at 84% 87%, rgb(217 236 205 / 55%) 0 94px, transparent 95px),
+    repeating-linear-gradient(90deg, transparent 0 51px, rgb(99 135 82 / 5%) 51px 53px),
+    var(--color-surface);
 }
 
 body.home::after {
@@ -20,7 +25,7 @@ body.home::after {
   position: fixed;
   z-index: -1;
   inset: 0;
-  background: rgb(255 253 243 / 20%);
+  background: none;
   pointer-events: none;
 }
 
@@ -40,15 +45,15 @@ body.home::after {
 .home-menu {
   width: min(720px, 100%);
   padding: clamp(16px, 3vw, 28px);
-  background: rgb(255 253 243 / 94%);
-  border: 3px solid var(--color-surface);
+  background: rgb(255 253 243 / 97%);
+  border: 3px solid var(--color-theme-green-border);
   border-radius: var(--radius-card);
-  box-shadow: 0 16px 48px rgb(38 61 39 / 24%);
+  box-shadow: 0 16px 48px rgb(38 61 39 / 18%), 0 5px 0 rgb(68 111 42 / 12%);
 }
 
 .home-menu__title {
   margin-bottom: var(--space-4);
-  color: var(--color-text);
+  color: var(--color-primary);
   font-size: clamp(1.7rem, 4vw, 2.2rem);
   text-align: center;
 }
@@ -87,10 +92,6 @@ body.home::after {
 }
 
 @media (max-width: 600px) {
-  body.home::before {
-    background-position: 30% center;
-  }
-
   .menu-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

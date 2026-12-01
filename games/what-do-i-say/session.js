@@ -1,13 +1,14 @@
 import { getSettings } from "../../shared/js/settings.js?v=2";
-import { celebrateCompletion, playMismatchSound, speakCardName } from "../../shared/js/audio.js?v=8";
+import { playMismatchSound, speakCardName } from "../../shared/js/audio.js?v=10";
+import { createCelebration } from "../../shared/js/celebration.js?v=2";
 import { chooseAnswer, createSession, currentQuestion, nextRound, validateContent } from "./game.js?v=2";
 import { createGameUI } from "./ui.js?v=5";
 import { focusGameOnEntry } from "../../shared/js/initial-focus.js?v=2";
 import { setupOrientationSuggestion } from "../../shared/js/orientation.js?v=1";
 
 const loadError = document.querySelector("#load-error");
-let completionId = 0;
 let questionSpeechId = 0;
+const celebration = createCelebration(document.querySelector("#complete-panel"));
 setupOrientationSuggestion();
 
 async function loadContent() {
@@ -26,6 +27,11 @@ function stopSpeech() {
   questionSpeechId += 1;
   if (window.speechSynthesis) window.speechSynthesis.cancel();
 }
+
+window.addEventListener("pagehide", () => {
+  celebration.stop();
+  stopSpeech();
+});
 
 function start(content) {
   const problems = validateContent(content);
@@ -60,8 +66,7 @@ function start(content) {
       ui.render(state);
       if (state.phase === "playing") ui.focusQuestion();
       if (state.phase === "complete" && !wasComplete) {
-        const currentCompletionId = ++completionId;
-        void celebrateCompletion(getSettings(), () => currentCompletionId === completionId);
+        celebration.play(getSettings());
       }
     },
     onListenQuestion() {
@@ -77,6 +82,7 @@ function start(content) {
       });
     },
     onLeavePrompt() {
+      celebration.stop();
       stopSpeech();
     },
     onPracticePhrase() {
@@ -84,7 +90,7 @@ function start(content) {
       speak(currentQuestion(state).practicePhrase);
     },
     onRestart() {
-      completionId += 1;
+      celebration.stop();
       stopSpeech();
       state = createSession(content);
       ui.resetRenderedQuestion();

@@ -1,18 +1,19 @@
 import { getSettings } from "../../shared/js/settings.js?v=2";
 import {
   playMatchBellSound,
-  playMatchCompletionBellSound,
   playMismatchSound,
   speakCardName,
-} from "../../shared/js/audio.js?v=5";
+} from "../../shared/js/audio.js?v=10";
+import { createCelebration } from "../../shared/js/celebration.js?v=2";
 import { createMatchBoard, isGameFinished, matchCards } from "./game.js?v=5";
 import { getTheme } from "./data.js?v=4";
 import { createGameUI } from "./ui.js?v=8";
 import { alignBoardOnLandscape } from "./landscape.js?v=1";
 import { setupOrientationSuggestion } from "../../shared/js/orientation.js?v=1";
 
-const COMPLETION_DELAY_MS = 350;
+const COMPLETION_DELAY_MS = 450;
 const selectedTheme = getTheme(new URLSearchParams(window.location.search).get("theme"));
+const celebration = createCelebration(document.querySelector("#complete-panel"));
 
 let state = {
   phase: "playing",
@@ -36,6 +37,7 @@ function render() {
 }
 
 function startBoard() {
+  celebration.stop();
   if (timeoutId !== null) {
     window.clearTimeout(timeoutId);
     timeoutId = null;
@@ -50,12 +52,12 @@ function finishRound() {
   if (state.phase !== "playing" || !isGameFinished(state.game)) {
     return;
   }
-  void playMatchCompletionBellSound(getSettings());
   state.phase = state.sessionRound === state.sessionRounds ? "sessionComplete" : "roundComplete";
   if (state.phase === "sessionComplete") {
     state.sessionActive = false;
   }
   render();
+  celebration.play(getSettings());
 }
 
 function handleMatch(firstCardId, secondCardId) {
@@ -96,6 +98,7 @@ function advanceSession() {
 }
 
 startBoard();
+window.addEventListener("pagehide", celebration.stop);
 alignBoardOnLandscape(
   window,
   document.querySelector("#round-count"),

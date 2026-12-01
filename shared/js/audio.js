@@ -129,10 +129,11 @@ export function playMismatchSound(settings) {
   return playBellSequence(settings, [587, 392], 0.2, 0.38, 1.5);
 }
 
-export function speakCardName(label, settings, onSpeechEnd, onSpeechError) {
+export function speakCardName(label, settings, onSpeechEnd, onSpeechError, options = {}) {
   if (!label || !settings.soundEnabled || settings.soundVolume <= 0) {
     return false;
   }
+
   if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function") {
     console.warn("This browser does not support spoken card names.");
     return false;
@@ -142,6 +143,9 @@ export function speakCardName(label, settings, onSpeechEnd, onSpeechError) {
     const utterance = new window.SpeechSynthesisUtterance(label);
     utterance.lang = "pt-BR";
     utterance.volume = Math.min(settings.soundVolume * 4, 1);
+    if (options.voice) utterance.voice = options.voice;
+    if (options.pitch !== undefined) utterance.pitch = options.pitch;
+    if (options.rate !== undefined) utterance.rate = options.rate;
     if (typeof onSpeechEnd === "function" || typeof onSpeechError === "function") {
       let finished = false;
       const finish = (speechFailed = false) => {
@@ -159,4 +163,15 @@ export function speakCardName(label, settings, onSpeechEnd, onSpeechError) {
     console.warn("Optional card-name speech could not be played.", error);
     return false;
   }
+}
+
+export function speakCheerful(label, settings, onSpeechEnd, onSpeechError) {
+  const voices = window.speechSynthesis?.getVoices?.() ?? [];
+  const brazilianVoices = voices.filter((voice) => voice.lang.toLowerCase().replace("_", "-") === "pt-br");
+  const voice = brazilianVoices.find((entry) => /child|criança|infantil|kids/i.test(entry.name))
+    ?? brazilianVoices.find((entry) => /natural|neural|enhanced|premium/i.test(entry.name))
+    ?? brazilianVoices.find((entry) => /microsoft maria/i.test(entry.name))
+    ?? brazilianVoices.find((entry) => entry.default)
+    ?? brazilianVoices[0];
+  return speakCardName(label, settings, onSpeechEnd, onSpeechError, { voice, pitch: 1.2, rate: 1.03 });
 }

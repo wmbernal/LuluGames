@@ -1,5 +1,4 @@
-/* Shared look for game and theme pages: the same clear photo backdrop as the
-   home page, cream panels and gentle hover feedback. */
+/* Shared soft puzzle-world backdrop, cream panels and gentle hover feedback. */
 
 body.app-page {
   position: relative;
@@ -14,7 +13,12 @@ body.app-page::before {
   position: fixed;
   z-index: -2;
   inset: 0;
-  background: url("../../assets/images/ui/home-bg-top.jpg") center / cover no-repeat;
+  background:
+    radial-gradient(circle at 10% 12%, rgb(244 214 228 / 38%) 0 58px, transparent 59px),
+    radial-gradient(circle at 89% 19%, rgb(210 233 243 / 50%) 0 78px, transparent 79px),
+    radial-gradient(circle at 84% 87%, rgb(217 236 205 / 55%) 0 94px, transparent 95px),
+    repeating-linear-gradient(90deg, transparent 0 51px, rgb(99 135 82 / 5%) 51px 53px),
+    var(--color-surface);
 }
 
 body.app-page::after {
@@ -22,7 +26,7 @@ body.app-page::after {
   position: fixed;
   z-index: -1;
   inset: 0;
-  background: rgb(255 253 243 / 20%);
+  background: none;
   pointer-events: none;
 }
 
@@ -40,8 +44,8 @@ body.app-page .game-heading {
   width: min(100%, 760px);
   margin: 0 auto var(--space-6);
   padding: clamp(18px, 2.6vw, 28px) clamp(20px, 4vw, 44px);
-  background: rgb(255 253 243 / 78%);
-  border: 2px solid rgb(255 253 243 / 90%);
+  background: rgb(255 253 243 / 97%);
+  border: 3px solid var(--color-theme-green-border);
   border-radius: 30px;
   box-shadow:
     0 18px 50px rgb(38 61 39 / 12%),
@@ -73,12 +77,12 @@ body.app-page .game-heading.game-heading--hidden {
 
 body.app-page .card {
   position: relative;
-  background: rgb(255 253 243 / 88%);
-  border: 2px solid rgb(255 253 243 / 90%);
+  background: rgb(255 253 243 / 97%);
+  border: 3px solid var(--color-theme-green-border);
   border-radius: 32px;
   box-shadow:
-    0 24px 70px rgb(38 61 39 / 16%),
-    0 5px 0 rgb(38 61 39 / 6%);
+    0 16px 48px rgb(38 61 39 / 18%),
+    0 5px 0 rgb(68 111 42 / 12%);
 }
 
 body.app-page .card::before {
@@ -103,31 +107,31 @@ body.app-page .button {
     transform var(--motion-duration) ease;
 }
 
-body.app-page .button--primary {
-  box-shadow: 0 4px 0 #c98a2e;
+body.app-page .button--primary:not(:disabled) {
+  box-shadow: 0 4px 0 var(--color-primary-hover);
 }
 
 body.app-page .button--primary:hover:not(:disabled) {
-  box-shadow: 0 6px 0 #c98a2e;
+  box-shadow: 0 4px 0 var(--color-primary);
   transform: translateY(-2px);
 }
 
 body.app-page .button--primary:active:not(:disabled) {
-  box-shadow: 0 1px 0 #c98a2e;
+  box-shadow: 0 1px 0 var(--color-primary-hover);
   transform: translateY(2px);
 }
 
-body.app-page .button--secondary {
+body.app-page .button--secondary:not(:disabled) {
   color: var(--color-primary);
-  background: rgb(255 253 243 / 78%);
-  border-color: rgb(99 135 82 / 52%);
-  box-shadow: 0 3px 0 rgb(68 111 42 / 10%);
+  background: var(--color-theme-blue);
+  border-color: var(--color-theme-blue-strong);
+  box-shadow: 0 4px 0 var(--color-theme-blue-border);
 }
 
 body.app-page .button--secondary:hover:not(:disabled) {
-  background: #fff4c7;
-  border-color: var(--color-accent);
-  box-shadow: 0 6px 0 rgb(68 111 42 / 12%);
+  background: var(--color-theme-green);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 0 var(--color-theme-green-border);
   transform: translateY(-2px);
 }
 
@@ -258,14 +262,18 @@ body.app-page .match-card--matched {
 }
 
 body.app-page .leave-dialog {
-  background: rgb(255 253 243 / 95%);
-  border: 3px solid #fffdf3;
-  border-radius: 32px;
-  box-shadow: 0 30px 90px rgb(38 61 39 / 30%);
+  background: var(--color-surface);
+  border: 3px solid var(--color-theme-green-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 16px 48px rgb(38 61 39 / 24%);
 }
 
 body.app-page .leave-dialog::backdrop {
-  background: rgb(38 61 39 / 45%);
+  background: var(--color-backdrop);
+}
+
+body.app-page .leave-dialog h2 {
+  color: var(--color-primary);
 }
 
 body.app-page .game-settings {
@@ -296,13 +304,6 @@ body.app-page .game-panel__logo {
 @media (orientation: landscape) and (min-width: 560px) {
   body.app-page .game-panel__logo {
     display: inline-flex;
-  }
-}
-
-/* Match the home backdrop crop exactly so the shared photo lines up across pages. */
-@media (max-width: 600px) {
-  body.app-page::before {
-    background-position: 30% center;
   }
 }
 

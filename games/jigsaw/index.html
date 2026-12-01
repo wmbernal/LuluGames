@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#B7E88B">
+    <title>Quebra-cabeça — Lulu Games</title>
+    <link rel="stylesheet" href="../../shared/css/tokens.css?v=7">
+    <link rel="stylesheet" href="../../shared/css/base.css?v=5">
+    <link rel="stylesheet" href="../../shared/css/components.css?v=20261201">
+    <link rel="stylesheet" href="../../shared/css/brand.css?v=3">
+    <link rel="stylesheet" href="../../shared/css/scene.css?v=20261201">
+    <link rel="stylesheet" href="../../shared/css/celebration.css?v=2">
+    <link rel="stylesheet" href="./game.css?v=4">
+    <script type="module" src="./session.js?v=6"></script>
+  </head>
+  <body class="app-page jigsaw-page">
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <main class="game-page" id="main-content">
+      <section class="card puzzle-panel" aria-labelledby="game-title">
+        <h1 id="game-title">Quebra-cabeça</h1>
+        <div id="error-panel" role="alert" hidden>
+          <p>Não encontramos este tema ou nível. Escolha novamente.</p>
+          <a class="button button--primary" href="./themes.html">Escolher tema</a>
+        </div>
+        <div id="playing-panel">
+          <p class="round-count" id="round-count" role="status" aria-live="polite" tabindex="-1"></p>
+          <p class="instructions" id="instructions">Escolha uma peça e depois seu lugar na imagem.</p>
+          <div class="puzzle-layout">
+            <div class="puzzle-workspace">
+              <h2>Monte aqui</h2>
+              <div class="puzzle-grid puzzle-board" id="board" role="group" aria-label="Lugares do quebra-cabeça"></div>
+            </div>
+            <div class="puzzle-side">
+              <div class="puzzle-example">
+                <h2>Imagem completa</h2>
+                <button class="preview-button" id="preview-button" type="button" aria-label="Ampliar imagem completa">
+                  <img id="preview" alt="">
+                  <span>Ampliar</span>
+                </button>
+              </div>
+              <div class="puzzle-pieces">
+                <h2>Peças</h2>
+                <div class="puzzle-grid piece-tray" id="pieces" role="group" aria-label="Peças para escolher"></div>
+              </div>
+            </div>
+          </div>
+          <p class="puzzle-feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div class="celebration-target" id="complete-panel" hidden>
+          <div class="celebration-confetti" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="completion-icon" aria-hidden="true">🌟</p>
+          <h2 id="completion-title" tabindex="-1">Você montou a imagem!</h2>
+          <img class="completed-image" id="completed-image" alt="">
+          <p id="completion-message"></p>
+          <div class="completion-actions">
+            <button class="button button--primary" id="next-button" type="button">Próxima imagem</button>
+            <button class="button button--secondary" type="button" data-leave="themes">Escolher tema</button>
+            <button class="button button--secondary" type="button" data-leave="home">Início</button>
+          </div>
+        </div>
+      </section>
+      <footer class="game-footer">
+        <nav class="game-footer__navigation" aria-label="Navegação do jogo">
+          <button class="button game-nav-button game-nav-button--back" type="button" data-leave="themes"><span>Temas</span></button>
+          <button class="button game-nav-button game-nav-button--home" type="button" data-leave="home"><span>Início</span></button>
+        </nav>
+      </footer>
+    </main>
+    <dialog class="leave-dialog" id="leave-dialog" aria-labelledby="leave-title">
+      <form method="dialog">
+        <h2 id="leave-title">Quer sair do jogo?</h2>
+        <p>Esta partida vai terminar. Você poderá jogar de novo quando quiser.</p>
+        <div class="dialog-actions">
+          <button class="button button--secondary" value="cancel" autofocus>Continuar jogando</button>
+          <button class="button button--primary" value="leave">Sair do jogo</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="reference-dialog" id="reference-dialog" aria-labelledby="reference-title">
+      <h2 id="reference-title">Imagem completa</h2>
+      <img id="reference-image" alt="">
+      <form method="dialog">
+        <button class="button button--secondary" type="submit" autofocus>Voltar ao jogo</button>
+      </form>
+    </dialog>
+  </body>
+</html>

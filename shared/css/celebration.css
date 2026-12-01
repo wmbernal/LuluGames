@@ -1,0 +1,54 @@
+.celebration-target {
+  position: relative;
+  isolation: isolate;
+}
+
+.celebration-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.celebration-confetti span {
+  position: absolute;
+  top: 8%;
+  left: var(--confetti-x);
+  width: 9px;
+  height: 14px;
+  background: var(--confetti-color);
+  border-radius: 3px;
+  opacity: 0;
+  animation: celebration-confetti 1.2s ease-out var(--confetti-delay, 0s) both;
+}
+
+.celebration-confetti span:nth-child(3n + 1) { --confetti-color: var(--color-theme-rose-strong); }
+.celebration-confetti span:nth-child(3n + 2) { --confetti-color: var(--color-theme-blue-strong); }
+.celebration-confetti span:nth-child(3n) { --confetti-color: var(--color-theme-green-strong); }
+.celebration-confetti span:nth-child(1) { --confetti-x: 4%; }
+.celebration-confetti span:nth-child(2) { --confetti-x: 12%; --confetti-delay: .12s; }
+.celebration-confetti span:nth-child(3) { --confetti-x: 20%; --confetti-delay: .24s; }
+.celebration-confetti span:nth-child(4) { --confetti-x: 28%; --confetti-delay: .08s; }
+.celebration-confetti span:nth-child(5) { --confetti-x: 36%; --confetti-delay: .2s; }
+.celebration-confetti span:nth-child(6) { --confetti-x: 44%; --confetti-delay: .04s; }
+.celebration-confetti span:nth-child(7) { --confetti-x: 52%; --confetti-delay: .16s; }
+.celebration-confetti span:nth-child(8) { --confetti-x: 60%; --confetti-delay: .28s; }
+.celebration-confetti span:nth-child(9) { --confetti-x: 68%; --confetti-delay: .06s; }
+.celebration-confetti span:nth-child(10) { --confetti-x: 76%; --confetti-delay: .18s; }
+.celebration-confetti span:nth-child(11) { --confetti-x: 84%; --confetti-delay: .3s; }
+.celebration-confetti span:nth-child(12) { --confetti-x: 92%; --confetti-delay: .1s; }
+
+@keyframes celebration-confetti {
+  0% { left: 50%; opacity: 0; transform: translateY(0) rotate(0deg); }
+  15% { opacity: .8; }
+  100% { opacity: 0; transform: translateY(120px) rotate(180deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration-confetti { display: none; }
+}
+
+:root[data-animations="off"] .celebration-confetti {
+  display: none;
+}
